@@ -159,7 +159,7 @@ func (s *Service) storeBlock(ctx context.Context, block *types.Block) error {
 	return s.Plugin.RedisClient.Request(StoreRequest{
 		ObjectType: types.ObjectTypeBlock,
 		Object:     data,
-		TTL:        s.Plugin.Config.ClientConfig.TTL,
+		TTL:        s.Plugin.Config.TTL,
 	})
 }
 
@@ -172,7 +172,7 @@ func (s *Service) storePage(ctx context.Context, page *types.Page) error {
 	return s.Plugin.RedisClient.Request(StoreRequest{
 		ObjectType: types.ObjectTypePage,
 		Object:     data,
-		TTL:        s.Plugin.Config.ClientConfig.TTL,
+		TTL:        s.Plugin.Config.TTL,
 	})
 }
 
@@ -185,6 +185,6 @@ func (s *Service) storeComment(ctx context.Context, comment *types.Comment) erro
 	return s.Plugin.RedisClient.Request(StoreRequest{
 		ObjectType: types.ObjectTypeComment,
 		Object:     data,
-		TTL:        s.Plugin.Config.ClientConfig.TTL,
+		TTL:        s.Plugin.Config.TTL,
 	})
 }

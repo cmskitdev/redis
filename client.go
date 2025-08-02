@@ -202,10 +202,10 @@ func (c *Client) CreateIndex(ctx context.Context) error {
 // - An error if the Redis client creation fails.
 func NewRedisClient(ctx context.Context, plugin *Plugin) (*Client, error) {
 	client := red.NewClient(&red.Options{
-		Addr:     plugin.Config.ClientConfig.Address,
-		Username: plugin.Config.ClientConfig.Username,
-		Password: plugin.Config.ClientConfig.Password,
-		DB:       plugin.Config.ClientConfig.Database,
+		Addr:     plugin.Config.Address,
+		Username: plugin.Config.Username,
+		Password: plugin.Config.Password,
+		DB:       plugin.Config.Database,
 	})
 
 	c := &Client{
@@ -216,7 +216,7 @@ func NewRedisClient(ctx context.Context, plugin *Plugin) (*Client, error) {
 
 	c.ch = make(chan StoreRequest, c.plugin.Config.BatchSize)
 
-	for i := 0; i < c.plugin.Config.Common.Workers; i++ {
+	for i := 0; i < c.plugin.Config.Workers; i++ {
 		c.wg.Add(1)
 		go c.worker(i)
 	}
